@@ -1,0 +1,31 @@
+body {
+  font-family: var(--fuente-base);
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  color: var(--color-primario-oscuro);
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+a {
+  color: var(--color-primario);
+}
+
+.ayuda,
+.nota {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}

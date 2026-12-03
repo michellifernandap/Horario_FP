@@ -1,0 +1,265 @@
+.horario-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-s);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-s);
+}
+
+/* ───── Pasos didácticos ───── */
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem;
+  counter-reset: paso;
+  margin-block: var(--espacio-m);
+}
+
+.pasos li {
+  counter-increment: paso;
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radio);
+  background: #eef2ff;
+  font-size: 0.9rem;
+}
+
+.pasos li::before {
+  content: counter(paso);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--color-primario);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* ───── Herramienta activa ───── */
+.herramienta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: var(--espacio-m);
+  border: 1px dashed var(--color-borde);
+  border-radius: var(--radio);
+  background: #fafbff;
+  font-size: 0.92rem;
+}
+
+.herramienta--activa {
+  border-style: solid;
+  border-color: var(--color-primario);
+  background: #eef2ff;
+}
+
+.herramienta--resaltada {
+  animation: aviso 0.6s ease 2;
+}
+
+@keyframes aviso {
+  50% {
+    background: #fef3c7;
+    border-color: var(--color-acento);
+  }
+}
+
+.herramienta__color {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.herramienta .boton {
+  margin-left: auto;
+}
+
+/* ───── Cuadrícula del horario ───── */
+.horario-scroll {
+  overflow-x: auto;
+  padding-bottom: var(--espacio-xs);
+}
+
+.horario {
+  display: grid;
+  grid-template-columns: var(--ancho-hora) repeat(5, minmax(7.5rem, 1fr));
+  grid-template-rows: auto repeat(3, var(--alto-franja)) var(--alto-recreo) repeat(3, var(--alto-franja));
+  gap: 4px;
+  min-width: 48rem;
+}
+
+.horario__esquina,
+.horario__dia {
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  border-radius: 6px;
+  background: var(--color-primario);
+  color: #fff;
+  font-weight: 700;
+}
+
+.horario__hora {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #e8edf8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.horario__hora-num {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-texto-suave);
+  text-transform: uppercase;
+}
+
+.horario__recreo {
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: repeating-linear-gradient(45deg, #fff4d1, #fff4d1 8px, #fde9ab 8px, #fde9ab 16px);
+  color: #78350f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Franja libre */
+.hueco {
+  position: relative;
+  border: 2px dashed var(--color-borde);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.hueco .celda {
+  position: absolute;
+  inset: 0;
+}
+
+/* Bloque con materia */
+.bloque {
+  position: relative;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  border-radius: 6px;
+  background: var(--color-bloque);
+  overflow: hidden;
+}
+
+.bloque__texto {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 1.5rem;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-texto);
+  pointer-events: none;
+}
+
+.bloque__meta {
+  margin-top: 0.15rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #374151;
+  text-transform: none;
+}
+
+.bloque__celdas {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+
+.celda {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+
+.celda:focus-visible {
+  outline-offset: -3px;
+}
+
+.bloque .celda:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.horario--con-herramienta .celda {
+  cursor: copy;
+}
+
+.horario--con-herramienta .celda:hover {
+  background: var(--color-pincel);
+  outline: 2px dashed var(--color-primario);
+  outline-offset: -3px;
+}
+
+.celda--sobre,
+.horario--con-herramienta .celda.celda--sobre {
+  background: rgba(255, 255, 255, 0.55);
+  outline: 3px solid var(--color-primario);
+  outline-offset: -3px;
+}
+
+.bloque__quitar {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  z-index: 2;
+  width: 1.4rem;
+  height: 1.4rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-error);
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.bloque:hover .bloque__quitar,
+.bloque:focus-within .bloque__quitar,
+.bloque__quitar:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .bloque__quitar {
+    opacity: 1;
+  }
+}

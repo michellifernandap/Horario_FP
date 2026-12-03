@@ -1,0 +1,12 @@
+/* Punto de entrada de estilos: importa por orden (base, layout, componentes) */
+@import "base/variables.css";
+@import "base/reset.css";
+@import "base/typography.css";
+@import "layout/layout.css";
+@import "components/accesibilidad.css";
+@import "components/botones.css";
+@import "components/formularios.css";
+@import "components/catalogo.css";
+@import "components/horario.css";
+@import "components/resumen.css";
+@import "layout/impresion.css";

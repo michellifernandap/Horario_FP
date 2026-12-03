@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de horarios | FP DAW y DAM</title>
+  <meta name="description" content="Crea y personaliza tu horario de mañana de los ciclos DAW y DAM de FP de Grado Superior (Comunidad de Madrid).">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/main.css">
+
+  <!-- Scripts clásicos, en orden: datos → utilidades → estado → interfaz → arranque -->
+  <script defer src="assets/js/data/materias.js"></script>
+  <script defer src="assets/js/data/horario.js"></script>
+  <script defer src="assets/js/modules/utilidades.js"></script>
+  <script defer src="assets/js/modules/estado.js"></script>
+  <script defer src="assets/js/modules/catalogo.js"></script>
+  <script defer src="assets/js/modules/horario.js"></script>
+  <script defer src="assets/js/modules/resumen.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__interior">
+      <svg class="cabecera__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <circle cx="32" cy="32" r="30" fill="#ffffff" opacity="0.14"/>
+        <path d="M32 14 6 26l26 12 26-12z" fill="#f59e0b"/>
+        <path d="M16 33v10c0 4 7 8 16 8s16-4 16-8V33l-16 7z" fill="#ffffff"/>
+        <path d="M56 28v14" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <p class="cabecera__centro">Formación Profesional · Informática y Comunicaciones</p>
+        <h1>Generador de horarios</h1>
+        <p class="cabecera__sub">Grado Superior DAW y DAM · Turno de mañana · Comunidad de Madrid</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="app">
+    <!-- ───────── Catálogo de materias ───────── -->
+    <aside class="panel catalogo" aria-labelledby="titulo-catalogo">
+      <h2 id="titulo-catalogo">Materias</h2>
+      <p class="ayuda">Elige una materia y colócala en el horario.</p>
+
+      <div class="filtros">
+        <div class="campo">
+          <label for="filtro-texto">Buscar</label>
+          <input class="entrada" type="search" id="filtro-texto" placeholder="Ej.: base de datos" autocomplete="off">
+        </div>
+
+        <fieldset class="campo">
+          <legend>Ciclo</legend>
+          <div class="segmentado">
+            <label class="segmentado__op"><input type="radio" name="ciclo" value="todos" checked><span>Todos</span></label>
+            <label class="segmentado__op"><input type="radio" name="ciclo" value="DAW"><span>DAW</span></label>
+            <label class="segmentado__op"><input type="radio" name="ciclo" value="DAM"><span>DAM</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="campo">
+          <legend>Curso</legend>
+          <div class="segmentado">
+            <label class="segmentado__op"><input type="radio" name="curso-filtro" value="todos" checked><span>Todos</span></label>
+            <label class="segmentado__op"><input type="radio" name="curso-filtro" value="1"><span>1.º</span></label>
+            <label class="segmentado__op"><input type="radio" name="curso-filtro" value="2"><span>2.º</span></label>
+          </div>
+        </fieldset>
+
+        <button type="button" id="btn-goma" class="boton boton--secundario boton--goma" aria-pressed="false">
+          Goma: dejar una franja libre
+        </button>
+      </div>
+
+      <div id="lista-materias" class="catalogo__scroll"></div>
+
+      <details class="nueva-materia">
+        <summary>Añadir una materia propia</summary>
+        <form id="form-materia" class="form-materia">
+          <div class="campo">
+            <label for="nueva-nombre">Nombre</label>
+            <input class="entrada" type="text" id="nueva-nombre" name="nombre" maxlength="50" required>
+          </div>
+          <div class="campo">
+            <label for="nueva-curso">Curso</label>
+            <select class="entrada" id="nueva-curso" name="curso">
+              <option value="1">1.º curso</option>
+              <option value="2">2.º curso</option>
+              <option value="">Sin curso (actividad)</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="nueva-ciclo">Ciclo</label>
+            <select class="entrada" id="nueva-ciclo" name="ciclo">
+              <option value="ambos">DAW y DAM</option>
+              <option value="DAW">Solo DAW</option>
+              <option value="DAM">Solo DAM</option>
+            </select>
+          </div>
+          <button type="submit" class="boton">Crear materia</button>
+        </form>
+      </details>
+    </aside>
+
+    <!-- ───────── Horario ───────── -->
+    <section class="panel" aria-labelledby="titulo-horario">
+      <div class="horario-cabecera">
+        <h2 id="titulo-horario">Mi horario semanal</h2>
+        <div class="acciones">
+          <button type="button" id="btn-restablecer" class="boton boton--secundario">Restablecer predefinido</button>
+          <button type="button" id="btn-vaciar" class="boton boton--peligro">Vaciar</button>
+          <button type="button" id="btn-imprimir" class="boton">Imprimir</button>
+        </div>
+      </div>
+
+      <ol class="pasos">
+        <li>Elige una materia de la lista o la goma.</li>
+        <li>Haz clic en las franjas del horario, o arrastra la materia hasta ellas.</li>
+        <li>Para quitar, usa la goma o el botón × de cada bloque.</li>
+      </ol>
+
+      <div id="herramienta" class="herramienta"></div>
+
+      <div class="horario-scroll">
+        <div id="horario" class="horario" role="group" aria-label="Horario semanal de lunes a viernes"></div>
+      </div>
+
+      <section class="resumen" aria-labelledby="titulo-resumen">
+        <div class="resumen__cabecera">
+          <h3 id="titulo-resumen">Resumen semanal</h3>
+          <p id="resumen-total" class="resumen__total"></p>
+        </div>
+        <ul id="resumen-lista" class="resumen__lista"></ul>
+        <p class="nota">
+          Cada franja cuenta como 1 hora lectiva. Las horas oficiales son las del plan vigente en Madrid y
+          pueden variar según el centro.
+        </p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>
+      Materias basadas en el currículo de la Comunidad de Madrid (Decreto 3/2011, modificado por el
+      Decreto 103/2024). Los módulos marcados como «Plan anterior» corresponden al currículo previo a la reforma de 2024.
+    </p>
+    <p>
+      Fuentes:
+      <a href="https://www.educa2.madrid.org/web/centro.ies.lagunadejoatzel.getafe/desarrollo-de-aplicaciones-multiplataforma">IES Laguna de Joatzel</a>,
+      <a href="https://www.educa2.madrid.org/web/informatica-y-comunicaciones-pio-baroja/daw">IES Pío Baroja</a>,
+      <a href="https://www.prometeo-fp.com/blog/que-temas-vas-a-conocer-en-las-asignaturas-de-dam-1">Prometeo FP</a> y
+      <a href="https://www.educaweb.com/curso/ciclo-formativo-grado-superior-desarrollo-aplicaciones-web-daw-madrid-sevilla-on-line-391053/">Educaweb</a>.
+    </p>
+  </footer>
+
+  <div id="estado-vivo" class="solo-lectores" aria-live="polite" role="status"></div>
+</body>
+</html>

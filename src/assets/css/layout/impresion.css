@@ -1,0 +1,49 @@
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 1cm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .catalogo,
+  .acciones,
+  .pasos,
+  .herramienta,
+  .pie,
+  .skip-link,
+  .bloque__quitar,
+  .nota {
+    display: none !important;
+  }
+
+  .app {
+    display: block;
+    padding: 0;
+  }
+
+  .panel {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .horario-scroll {
+    overflow: visible;
+  }
+
+  .horario {
+    min-width: 0;
+  }
+
+  .hueco {
+    border-style: solid;
+  }
+}
